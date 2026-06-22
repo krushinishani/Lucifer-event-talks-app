@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A premium and beautiful dashboard to view Google Cloud BigQuery Release Notes, filter updates, and tweet about specific features or bug fixes.">
+    <title>BigQuery Release Notes Explorer</title>
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Dashboard Header -->
+        <header>
+            <div class="logo-section">
+                <!-- Glowing Database / Data Wave SVG Icon -->
+                <svg class="logo-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" id="header-logo-svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                </svg>
+                <div class="logo-text">
+                    <h1>BigQuery Release Notes</h1>
+                    <p>Track, filter, and share Google Cloud BigQuery updates</p>
+                </div>
+            </div>
+            
+            <div class="header-actions">
+                <!-- Sync status with pulsing green light -->
+                <div class="sync-status" id="sync-status-container">
+                    <span class="status-dot" id="sync-status-dot"></span>
+                    <span id="sync-status-text">Checking feed...</span>
+                </div>
+                
+                <!-- Refresh Button with Spin Animation -->
+                <button class="btn-refresh" id="btn-refresh" title="Refresh Feed from Source">
+                    <svg class="refresh-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" id="refresh-button-svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.25 15M20 9v12M9 17l3 3m0 0l3-3m-3 3V10" />
+                    </svg>
+                    Sync Feed
+                </button>
+            </div>
+        </header>
+
+        <!-- Search & Dynamic Filters panel -->
+        <section class="filter-section" id="filter-section-panel">
+            <div class="search-bar">
+                <svg class="search-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" id="search-icon-svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <input type="text" class="search-input" id="search-input" placeholder="Search keywords (e.g., Gemini, Partition, GA)...">
+            </div>
+            
+            <div class="filter-tags" id="filter-tags">
+                <!-- Filter buttons are injected dynamically from JavaScript -->
+            </div>
+        </section>
+
+        <!-- Timeline for Release Notes -->
+        <main class="releases-timeline" id="notes-timeline">
+            <!-- Loading indicator initially -->
+            <div class="loading-state">
+                <div class="loading-spinner"></div>
+                <h3>Fetching BigQuery Release Notes</h3>
+                <p>Connecting to Google Cloud RSS feed. This will only take a moment...</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating Action Bar for Selected Cards -->
+    <div class="floating-action-bar" id="floating-action-bar">
+        <span class="bar-text" id="bar-text">0 updates selected</span>
+        <button class="btn-tweet-bulk" id="btn-tweet-bulk" title="Compose a Tweet with the selected updates">
+            <svg viewBox="0 0 24 24">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+            Tweet Selection
+        </button>
+    </div>
+
+    <!-- Beautiful Glassmorphism Tweet Composer Modal -->
+    <div class="modal-overlay" id="tweet-modal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                    Compose Update Tweet
+                </div>
+                <button class="btn-close-modal" id="btn-close-modal" title="Cancel Tweet">&times;</button>
+            </div>
+            
+            <div class="composer-area">
+                <textarea class="tweet-textarea" id="tweet-textarea" placeholder="Draft your update post..."></textarea>
+            </div>
+            
+            <div class="composer-footer">
+                <div class="character-count">
+                    <!-- SVG Circular Progress Indicator -->
+                    <svg class="progress-ring" width="24" height="24">
+                        <circle class="progress-ring__circle-bg" stroke="#1e293b" stroke-width="2.5" fill="transparent" r="9" cx="12" cy="12"/>
+                        <circle class="progress-ring__circle" stroke-width="2.5" fill="transparent" r="9" cx="12" cy="12"/>
+                    </svg>
+                    <span id="char-count">0/280</span>
+                </div>
+                <button class="btn-send-tweet" id="btn-send-tweet" title="Post on X / Twitter">
+                    Post on X
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controller Scripts -->
+    <script src="/static/main.js"></script>
+</body>
+</html>
